@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Pencil, Plus, Search, Trash2, RefreshCw } from "lucide-react";
+import { Pencil, Plus, Trash2, RefreshCw } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import { errorText, money, numberFormat } from "../../lib/format";
-import type { Material, InventoryRow, MaterialType, Unit } from "../../types/domain";
+import type { Material, MaterialType, Unit } from "../../types/domain";
 import { DataTable, EmptyState, Field, FormActions, LoadingState, Modal, Notice, Panel, PanelTitle, SearchBox, SelectInput, StatusPill, TextArea, TextInput, WorkspaceHeader } from "../../components/ui/Workspace";
 
 const blankForm = { nombre: "", tipo: "ingrediente" as MaterialType, unidad_base: "g" as Unit, costo_inicial: "0", costo_actual: "0", costo_fuente: "manual" as Material["costo_fuente"], revisar_datos: false, stock_minimo: "0", activo: true, notas: "" };

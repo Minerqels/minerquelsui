@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowDownUp, RefreshCw, SlidersHorizontal } from "lucide-react";
+import { RefreshCw, SlidersHorizontal } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import { errorText, dateLabel, numberFormat, todayISO } from "../../lib/format";
 import type { InventoryRow, Material } from "../../types/domain";
-import { DataTable, EmptyState, Field, FormActions, LoadingState, Modal, Notice, Panel, PanelTitle, SearchBox, SelectInput, StatusPill, TextArea, TextInput, WorkspaceHeader } from "../../components/ui/Workspace";
+import { DataTable, EmptyState, Field, FormActions, LoadingState, Modal, Notice, Panel, PanelTitle, SearchBox, SelectInput, StatusPill, TextInput, WorkspaceHeader } from "../../components/ui/Workspace";
 const blank={material_id:"",fecha:todayISO(),cantidad:"",descripcion:""};
 export default function InventoryPage(){const[rows,setRows]=useState<InventoryRow[]>([]);const[materials,setMaterials]=useState<Material[]>([]);const[movements,setMovements]=useState<any[]>([]);const[loading,setLoading]=useState(true);const[query,setQuery]=useState("");const[open,setOpen]=useState(false);const[form,setForm]=useState(blank);const[busy,setBusy]=useState(false);const[error,setError]=useState<string|null>(null);const[success,setSuccess]=useState<string|null>(null);
 async function load(){setLoading(true);const[a,b,c]=await Promise.all([supabase.from("v_inventario").select("*").order("nombre"),supabase.from("materiales").select("*").order("nombre"),supabase.from("movimientos_inventario").select("id,material_id,fecha,tipo,cantidad_firmada,descripcion,produccion_id").order("fecha",{ascending:false}).order("id",{ascending:false}).limit(30)]);const err=a.error??b.error??c.error;if(err)setError(errorText(err));else{const allMaterials=(b.data??[]) as Material[];const mats=allMaterials.filter(m=>m.activo);setMaterials(mats);setRows(((a.data??[]) as InventoryRow[]).map(row=>{const material=allMaterials.find(x=>x.id===Number(row.material_id));return {...row,stock_minimo:Number(material?.stock_minimo??0),activo:material?.activo??false};}));setMovements((c.data??[]).map(m=>({...m,material:allMaterials.find(x=>x.id===Number(m.material_id))?.nombre??`Material #${m.material_id}`})));}setLoading(false);}useEffect(()=>{void load();},[]);

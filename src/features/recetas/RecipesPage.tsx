@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ChefHat, ClipboardList, Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { supabase } from "../../lib/supabase";
-import { errorText, money, numberFormat } from "../../lib/format";
+import { errorText, numberFormat } from "../../lib/format";
 import type { Material, Product, Recipe, RecipeCharge, RecipeIngredient } from "../../types/domain";
 import { DataTable, EmptyState, Field, FormActions, LoadingState, Modal, Notice, Panel, PanelTitle, SearchBox, SelectInput, StatusPill, TextArea, TextInput, WorkspaceHeader } from "../../components/ui/Workspace";
 

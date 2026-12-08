@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Boxes, Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import { errorText, money } from "../../lib/format";
 import type { Product } from "../../types/domain";
