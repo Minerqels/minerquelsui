@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Pencil, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { supabase } from "../../lib/supabase";
-import { dateLabel, errorText, money, numberFormat, todayISO } from "../../lib/format";
+import { dateLabel, errorText, money, todayISO } from "../../lib/format";
 import type { Material, Provider, Purchase, PurchaseDetail, PaymentMethod } from "../../types/domain";
 import { DataTable, EmptyState, Field, FormActions, LoadingState, Modal, Notice, Panel, PanelTitle, SearchBox, SelectInput, TextArea, TextInput, WorkspaceHeader } from "../../components/ui/Workspace";
 const blank={fecha:todayISO(),proveedor_id:"",metodo_pago:"efectivo" as PaymentMethod,referencia:"",notas:""};

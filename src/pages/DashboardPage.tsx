@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Boxes, ChefHat, ClipboardList, FileText, Pack
 import { Link } from "react-router";
 import StatCard from "../components/ui/StatCard";
 import { supabase } from "../lib/supabase";
-import { errorText, money, numberFormat, dateLabel } from "../lib/format";
+import { errorText, numberFormat, dateLabel } from "../lib/format";
 import { Notice, StatusPill } from "../components/ui/Workspace";
 
 const quickActions = [

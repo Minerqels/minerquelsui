@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { FileText, Plus, RefreshCw, Trash2, ChevronDown, Calculator } from "lucide-react";
+import { Plus, RefreshCw, Trash2 } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import { dateLabel, errorText, money, numberFormat, todayISO } from "../../lib/format";
 import type { Client, Material, Product, Quote, Recipe, RecipeCharge, RecipeIngredient } from "../../types/domain";

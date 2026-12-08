@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { CalendarClock, Pencil, Plus } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
 import { supabase } from "../../lib/supabase";
-import { dateLabel, errorText, money, numberFormat, todayISO } from "../../lib/format";
-import type { Client, OrderSummary, Quote } from "../../types/domain";
+import { dateLabel, errorText, money, todayISO } from "../../lib/format";
+import type { Client, OrderSummary } from "../../types/domain";
 import { DataTable, EmptyState, Field, FormActions, LoadingState, Modal, Notice, Panel, PanelTitle, SearchBox, SelectInput, StatusPill, TextArea, TextInput, WorkspaceHeader } from "../../components/ui/Workspace";
 const statuses=[{value:"confirmado",label:"Confirmado"},{value:"en_produccion",label:"En producción"},{value:"listo",label:"Listo"},{value:"entregado",label:"Entregado"},{value:"cancelado",label:"Cancelado"}] as const;
 const blank={quote_id:"",client_id:"",fecha_entrega:todayISO(),lugar_entrega:"",hora_entrega:"",notas_pedido:""};
