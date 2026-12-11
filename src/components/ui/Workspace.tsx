@@ -38,11 +38,11 @@ export function Modal({ title, subtitle, onClose, children, wide = false }: { ti
   );
 }
 
-export function FormActions({ onCancel, submitLabel = "Guardar", busy = false }: { onCancel: () => void; submitLabel?: string; busy?: boolean }) {
+export function FormActions({ onCancel, submitLabel = "Guardar", busy = false, disabled = false }: { onCancel: () => void; submitLabel?: string; busy?: boolean; disabled?: boolean }) {
   return (
     <div className="workspace-form-actions">
       <button className="button button--secondary" type="button" onClick={onCancel} disabled={busy}>Cancelar</button>
-      <button className="button button--primary" type="submit" disabled={busy}>
+      <button className="button button--primary" type="submit" disabled={busy || disabled}>
         {busy ? <LoaderCircle className="auth-spinner" size={16} /> : null}{busy ? "Guardando…" : submitLabel}
       </button>
     </div>
