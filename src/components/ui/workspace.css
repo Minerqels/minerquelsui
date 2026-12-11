@@ -64,7 +64,7 @@
 .workspace-inline-total { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #f0ebe6; margin-top:16px; padding-top:16px; color:#71665e; font-size:13px; }
 .workspace-inline-total strong { color:#332c27; font-size:18px; }
 .workspace-line-list { display:flex; flex-direction:column; gap:10px; }
-.workspace-line-item { display:grid; grid-template-columns:minmax(0,1fr) 130px 130px 36px; align-items:end; gap:10px; padding:12px; border:1px solid #eee8e2; border-radius:12px; background:#fff; }
+.workspace-line-item { display:grid; grid-template-columns:minmax(0,1fr) 130px 130px 90px; align-items:end; gap:10px; padding:12px; border:1px solid #eee8e2; border-radius:12px; background:#fff; }
 .workspace-chart { display:flex; align-items:flex-end; gap:9px; min-height:190px; padding:18px 8px 4px; border-bottom:1px solid #eee8e2; }
 .workspace-chart-column { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:7px; height:180px; }
 .workspace-chart-bar { width:min(100%,32px); min-height:3px; border-radius:7px 7px 2px 2px; background:linear-gradient(180deg,#d9a0a0,#a96570); }
